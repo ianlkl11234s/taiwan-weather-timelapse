@@ -25,6 +25,13 @@ The map colors a grid of squares about 3 km wide, so you can watch heat, moistur
 
 Don't use this map for weather warnings. Follow the [Central Weather Administration](https://www.cwa.gov.tw/) instead.
 
+## How it works
+
+- **Air pressure is brought down to sea level first.** Mountain stations always read low. We use each station's height and temperature to work out what the pressure would be at sea level, and only then fill in the map. See [`update_pressure.py`](scripts/update_pressure.py).
+- **835 stations become a full grid.** Cubic interpolation, a way to draw a smooth surface through scattered points, fills a grid of 120 by 67 squares. See [`update_humidity.py`](scripts/update_humidity.py).
+- **The sea is left empty.** Interpolation would also color the sea, where there are no stations. We use the temperature grid as a stencil and keep only the land.
+- **Smooth curves can overshoot.** We cut off impossible results, such as humidity above 100%.
+
 ## Run it on your computer
 
 You need Python 3. The history of this repository is very large, so keep `--depth 1` in the command.
